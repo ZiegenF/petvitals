@@ -2,8 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 
 // The publishable (anon) key is meant to be public: row-level security in the
 // database decides what each signed-in user can read and write.
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://YOUR-PROJECT-REF.supabase.co';
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || 'YOUR-PUBLISHABLE-KEY';
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://ywnlhxonglqvoqmhiiyk.supabase.co';
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || 'sb_publishable_dt9GKgnAmZz23_2T5XcCVQ_QYHysLae';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   db: { schema: 'petvitals' },

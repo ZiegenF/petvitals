@@ -73,7 +73,7 @@ export function LineChart({ points, refValue, refLabel, unit, height = 220, labe
         {refValue != null && (
           <g>
             <line x1={L} x2={W - R} y1={sy(refValue)} y2={sy(refValue)} stroke={MUTE} strokeDasharray="5 4" />
-            <text x={W - R} y={sy(refValue) - 6} textAnchor="end" fontSize="11" fill={INK}>{refLabel} {refValue}</text>
+            <text x={W - R} y={sy(refValue) - 6} textAnchor="end" fontSize="11" fontWeight="700" fill={INK} stroke="white" strokeWidth="4" paintOrder="stroke">{refLabel} {refValue}</text>
           </g>
         )}
         <path d={path} fill="none" stroke={SERIES} strokeWidth="2" strokeLinejoin="round" />
@@ -135,7 +135,7 @@ export function BarChart({ bars, goal, goalLabel, unit, height = 200, label, lab
         {goal ? (
           <g pointerEvents="none">
             <line x1={L} x2={W - R} y1={sy(goal)} y2={sy(goal)} stroke={INK} strokeDasharray="5 4" />
-            <text x={W - R} y={sy(goal) - 6} textAnchor="end" fontSize="11" fill={INK}>{goalLabel} {goal}</text>
+            <text x={W - R} y={sy(goal) - 6} textAnchor="end" fontSize="11" fontWeight="700" fill={INK} stroke="white" strokeWidth="4" paintOrder="stroke">{goalLabel} {goal}</text>
           </g>
         ) : null}
       </svg>

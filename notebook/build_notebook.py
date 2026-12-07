@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 private = "--private" in sys.argv
-url = "postgresql://petvitals_analyst.YOUR-PROJECT-REF:YOUR-PASSWORD@aws-0-YOUR-REGION.pooler.supabase.com:5432/postgres"
+url = "postgresql://petvitals_analyst.ywnlhxonglqvoqmhiiyk:YOUR-PASSWORD@aws-1-us-east-2.pooler.supabase.com:5432/postgres"
 if private:
     for line in (ROOT / "private" / "secrets.env").read_text().splitlines():
         if line.startswith("ANALYST_URL="):
