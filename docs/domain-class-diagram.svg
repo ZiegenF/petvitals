@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 1303" width="1810" height="1303" font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="white"/><polyline points="300,70 400,70" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="306" y="88" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="394" y="88" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="350" y="62" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">includes ►</text>
+<polyline points="165,135 165,330" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="157" y="153" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="157" y="322" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="173" y="236" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">eaten by ▼</text>
+<polyline points="30,50 12,50 12,740 30,740" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="36" y="44" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="36" y="734" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="18" y="576" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">protected by ▼</text>
+<polyline points="640,154 800,310" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="628" y="172" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="788" y="302" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="746" y="228" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">is breed of</text>
+<polyline points="905,211 905,310" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="897" y="229" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="897" y="302" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="913" y="264" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">owns ▼</text>
+<polyline points="1010,310 1180,173" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1020" y="304" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="1190" y="191" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="1120" y="252" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">◄ logged for</text>
+<polyline points="300,380 400,380" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="306" y="398" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="394" y="398" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="350" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">served in ►</text>
+<polyline points="670,380 770,380" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="676" y="398" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="764" y="398" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="720" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">◄ eats</text>
+<polyline points="1040,370 1510,370" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1046" y="388" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="1504" y="388" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="1275" y="362" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">is patient of ►</text>
+<polyline points="1275,370 1275,480" fill="none" stroke="#1d2b36" stroke-width="1.6" stroke-dasharray="7 5"/>
+<polyline points="1645,473 1645,710" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1637" y="491" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="1637" y="702" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1..*</text>
+<text x="1653" y="596" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">employs ▼</text>
+<polyline points="905,529 905,670" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="897" y="547" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="897" y="662" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="913" y="604" text-anchor="start" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">attends ▼</text>
+<polyline points="1040,750 1510,750" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1046" y="768" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="1504" y="768" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="1275" y="742" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">◄ conducts</text>
+<polyline points="300,755 400,755" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="306" y="773" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="394" y="773" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="350" y="747" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">given as ►</text>
+<polyline points="670,805 770,805" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="676" y="823" text-anchor="start" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="764" y="823" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..1</text>
+<text x="720" y="797" text-anchor="middle" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">◄ given during</text>
+<polyline points="800,529 640,710" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="788" y="547" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">1</text>
+<text x="628" y="702" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="698" y="624" text-anchor="end" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">receives</text>
+<polyline points="905,927 905,1090" fill="none" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="897" y="945" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="897" y="1082" text-anchor="end" font-size="13" font-weight="600" fill="#1d2b36">0..*</text>
+<text x="897" y="978" text-anchor="end" font-size="12" font-weight="400" fill="#1d2b36" font-style="italic">prescribes ▼</text>
+<polyline points="905,1051 1140,1051" fill="none" stroke="#1d2b36" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="30" y="30" width="270" height="105" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="30.8" y="30.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="30" x2="300" y1="64" y2="64" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="165" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Species</text>
+<text x="42" y="87" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">name: String</text>
+<text x="42" y="106" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">category: String</text>
+<text x="42" y="125" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">typicalLifespanYears: Integer</text>
+<rect x="400" y="30" width="270" height="124" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="400.8" y="30.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="400" x2="670" y1="64" y2="64" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="535" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Breed</text>
+<text x="412" y="87" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">name: String</text>
+<text x="412" y="106" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">minWeightLbs: Decimal</text>
+<text x="412" y="125" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">maxWeightLbs: Decimal</text>
+<text x="412" y="144" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">lifeExpectancyYears: Integer</text>
+<rect x="770" y="30" width="270" height="181" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="770.8" y="30.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="770" x2="1040" y1="64" y2="64" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="905" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Owner</text>
+<text x="782" y="87" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">firstName: String</text>
+<text x="782" y="106" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">lastName: String</text>
+<text x="782" y="125" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">email: String</text>
+<text x="782" y="144" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">phone: String</text>
+<text x="782" y="163" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">city: String</text>
+<text x="782" y="182" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">state: String</text>
+<text x="782" y="201" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">joinedOn: Date</text>
+<rect x="1140" y="30" width="270" height="143" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="1140.8" y="30.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="1140" x2="1410" y1="64" y2="64" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1275" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">VitalLog</text>
+<text x="1152" y="87" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">logDate: Date</text>
+<text x="1152" y="106" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">weightLbs: Decimal</text>
+<text x="1152" y="125" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">activityMinutes: Integer</text>
+<text x="1152" y="144" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">energyLevel: Integer {1..5}</text>
+<text x="1152" y="163" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">notes: String</text>
+<rect x="30" y="330" width="270" height="105" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="30.8" y="330.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="30" x2="300" y1="364" y2="364" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="165" y="352" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Food</text>
+<text x="42" y="387" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">brand: String</text>
+<text x="42" y="406" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">product: String</text>
+<text x="42" y="425" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">kcalPerCup: Integer</text>
+<rect x="400" y="330" width="270" height="143" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="400.8" y="330.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="400" x2="670" y1="364" y2="364" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="535" y="352" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Feeding</text>
+<text x="412" y="387" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">fedOn: Date</text>
+<text x="412" y="406" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">meal: {Breakfast, Lunch,</text>
+<text x="426" y="425" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">Dinner, Snack}</text>
+<text x="412" y="444" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">cups: Decimal</text>
+<text x="412" y="463" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">/calories: Integer</text>
+<rect x="770" y="310" width="270" height="219" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="770.8" y="310.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="770" x2="1040" y1="344" y2="344" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="905" y="332" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Pet</text>
+<text x="782" y="367" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">name: String</text>
+<text x="782" y="386" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">sex: {M, F}</text>
+<text x="782" y="405" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">birthDate: Date</text>
+<text x="782" y="424" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">/ageYears: Integer</text>
+<text x="782" y="443" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">isFixed: Boolean</text>
+<text x="782" y="462" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">targetWeightLbs: Decimal</text>
+<text x="782" y="481" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">dailyCalorieGoal: Integer</text>
+<text x="782" y="500" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">dailyActivityGoalMin: Integer</text>
+<text x="782" y="519" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">microchipNumber: String</text>
+<rect x="1510" y="330" width="270" height="143" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="1510.8" y="330.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="1510" x2="1780" y1="364" y2="364" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1645" y="352" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Clinic</text>
+<text x="1522" y="387" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">name: String</text>
+<text x="1522" y="406" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">street: String</text>
+<text x="1522" y="425" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">city: String</text>
+<text x="1522" y="444" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">state: String</text>
+<text x="1522" y="463" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">phone: String</text>
+<rect x="1140" y="480" width="270" height="105" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="1140.8" y="480.8" width="268.4" height="33.2" fill="#fdf1d8" rx="2"/>
+<line x1="1140" x2="1410" y1="514" y2="514" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1275" y="502" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">ClinicPatient</text>
+<text x="1152" y="537" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">registeredOn: Date</text>
+<text x="1152" y="556" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">sharesHomeLogs: Boolean</text>
+<text x="1152" y="575" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">status: {Active, Inactive}</text>
+<rect x="30" y="710" width="270" height="105" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="30.8" y="710.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="30" x2="300" y1="744" y2="744" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="165" y="732" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Vaccine</text>
+<text x="42" y="767" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">name: String</text>
+<text x="42" y="786" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">boosterIntervalMonths: Integer</text>
+<text x="42" y="805" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">isCore: Boolean</text>
+<rect x="400" y="710" width="270" height="105" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="400.8" y="710.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="400" x2="670" y1="744" y2="744" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="535" y="732" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Vaccination</text>
+<text x="412" y="767" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">givenOn: Date</text>
+<text x="412" y="786" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">nextDue: Date</text>
+<text x="412" y="805" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">lotNumber: String</text>
+<rect x="770" y="670" width="270" height="257" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="770.8" y="670.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="770" x2="1040" y1="704" y2="704" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="905" y="692" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Visit</text>
+<text x="782" y="727" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">scheduledAt: DateTime</text>
+<text x="782" y="746" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">visitType: {Wellness, Sick,</text>
+<text x="796" y="765" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">Follow-up, Dental,</text>
+<text x="796" y="784" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">Emergency, Surgery}</text>
+<text x="782" y="803" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">reason: String</text>
+<text x="782" y="822" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">status: {Scheduled, Completed,</text>
+<text x="796" y="841" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">Cancelled, No-show}</text>
+<text x="782" y="860" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">weightLbs: Decimal</text>
+<text x="782" y="879" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">temperatureF: Decimal</text>
+<text x="782" y="898" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">diagnosis: String</text>
+<text x="782" y="917" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">cost: Money</text>
+<rect x="1510" y="710" width="270" height="143" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="1510.8" y="710.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="1510" x2="1780" y1="744" y2="744" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1645" y="732" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Veterinarian</text>
+<text x="1522" y="767" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">firstName: String</text>
+<text x="1522" y="786" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">lastName: String</text>
+<text x="1522" y="805" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">email: String</text>
+<text x="1522" y="824" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">licenseNumber: String</text>
+<text x="1522" y="843" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">specialty: String</text>
+<rect x="770" y="1090" width="270" height="143" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="770.8" y="1090.8" width="268.4" height="33.2" fill="#d9efe9" rx="2"/>
+<line x1="770" x2="1040" y1="1124" y2="1124" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="905" y="1112" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Medication</text>
+<text x="782" y="1147" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">name: String</text>
+<text x="782" y="1166" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">drugClass: String</text>
+<text x="782" y="1185" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">form: {Tablet, Capsule, Liquid,</text>
+<text x="796" y="1204" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">Chewable, Topical, Injection}</text>
+<text x="782" y="1223" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">doseUnit: String</text>
+<rect x="1140" y="970" width="270" height="162" fill="white" stroke="#1d2b36" stroke-width="1.6" rx="3"/>
+<rect x="1140.8" y="970.8" width="268.4" height="33.2" fill="#fdf1d8" rx="2"/>
+<line x1="1140" x2="1410" y1="1004" y2="1004" stroke="#1d2b36" stroke-width="1.6"/>
+<text x="1275" y="992" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b36">Prescription</text>
+<text x="1152" y="1027" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">dose: String</text>
+<text x="1152" y="1046" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">frequency: String</text>
+<text x="1152" y="1065" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">startDate: Date</text>
+<text x="1152" y="1084" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">endDate: Date</text>
+<text x="1152" y="1103" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">refills: Integer</text>
+<text x="1152" y="1122" text-anchor="start" font-size="13.5" font-weight="400" fill="#1d2b36">instructions: String</text>
+<text x="30" y="1273" text-anchor="start" font-size="18" font-weight="800" fill="#1d2b36">PetVitals - Domain Class Diagram</text>
+<text x="30" y="1293" text-anchor="start" font-size="12.5" font-weight="400" fill="#1d2b36">Yellow headers are association classes. "/" marks a derived attribute. Keys are omitted except identifiers used in practice (microchip, license, lot numbers).</text></svg>
