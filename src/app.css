@@ -1,0 +1,340 @@
+/* ===== PetVitals styles ===== */
+
+/* Colors used across the app */
+:root {
+  --pv-teal: #13897a;       /* green-teal: header, headings */
+  --pv-teal-dark: #0d6659;  /* darker teal: footer, hover */
+  --pv-orange: #3cc08a;     /* bright mint green: buttons, active link */
+  --pv-cream: #e4f2fb;      /* light blue: page background */
+  --pv-text: #1f3b4d;
+}
+
+/* ----- Element selectors ----- */
+body {
+  font-family: 'Nunito', sans-serif; /* imported from Google Fonts */
+  background-color: var(--pv-cream);
+  color: var(--pv-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* keeps footer at the bottom */
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+}
+
+img {
+  max-width: 100%; /* images never overflow */
+  height: auto;
+}
+
+/* ----- Header and nav (flexbox) ----- */
+header {
+  background-color: var(--pv-teal);
+  color: white;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Pseudo selectors */
+.site-nav a:hover {
+  background-color: var(--pv-teal-dark);
+}
+
+.site-nav a.active {
+  background-color: var(--pv-orange);
+}
+
+/* ----- Cards ----- */
+.pv-card {
+  background-color: white;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+}
+
+.pv-card h2,
+.pv-card h3 {
+  color: var(--pv-teal);
+}
+
+/* ----- Buttons ----- */
+.btn-pv {
+  background-color: var(--pv-orange);
+  color: white;
+  font-weight: 700;
+  border: none;
+}
+
+.btn-pv:hover {
+  background-color: #2ea574;
+  color: white;
+}
+
+.user-badge {
+  display: inline-block;
+  background-color: white;
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ----- Hero on the home page ----- */
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  color: var(--pv-teal);
+}
+
+.github-callout {
+  font-weight: 700;
+  color: var(--pv-orange);
+}
+
+.github-callout:hover {
+  color: var(--pv-teal);
+}
+
+/* ----- Dashboard layout (CSS grid) ----- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ID selector: WebSocket live activity box */
+#live-activity {
+  border-left: 6px solid var(--pv-orange);
+}
+
+#live-activity li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+#live-activity li:last-child {
+  border-bottom: none;
+}
+
+.breed-info {
+  background-color: #e0f5ef;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+/* ----- History table ----- */
+.table thead th {
+  background-color: var(--pv-teal);
+  color: white;
+}
+
+.table tbody tr:nth-child(even) td {
+  background-color: #eef8f5;
+}
+
+.chart-placeholder {
+  border: 2px dashed var(--pv-teal);
+  border-radius: 1rem;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pv-teal);
+  text-align: center;
+  padding: 1rem;
+}
+
+.weight-chart {
+  width: 100%;
+  height: auto;
+}
+
+.weight-chart polyline {
+  fill: none;
+  stroke: var(--pv-teal);
+  stroke-width: 3;
+}
+
+.weight-chart circle {
+  fill: var(--pv-orange);
+}
+
+.weight-chart text {
+  font-size: 12px;
+  fill: var(--pv-text);
+}
+
+/* ----- About page (flexbox) ----- */
+.about-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-row img {
+  flex: 1 1 280px;
+  max-width: 400px;
+  border-radius: 1rem;
+}
+
+.about-text {
+  flex: 1 1 300px;
+}
+
+/* ----- Footer ----- */
+footer {
+  background-color: var(--pv-teal-dark);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+footer a {
+  color: #a8f0d0;
+  font-weight: 700;
+}
+
+/* ----- Responsive: small screens ----- */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr; /* stack cards */
+  }
+
+  .header-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .site-nav {
+    justify-content: center;
+  }
+
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+  #root {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+}
+/* ===== PetVitals 2 (clinic edition) additions ===== */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+#root > main { flex: 1; }
+.page-title { color: var(--pv-teal); font-weight: 800; }
+.nav-button { background: transparent; border: 1px solid rgba(255,255,255,.6); color: white; border-radius: 999px;
+  padding: .35rem .9rem; font-weight: 700; }
+.nav-button:hover { background-color: var(--pv-teal-dark); }
+.btn-outline-pv { border: 2px solid var(--pv-teal); color: var(--pv-teal); font-weight: 700; background: white; }
+.btn-outline-pv:hover { background: var(--pv-teal); color: white; }
+.text-warn { color: #a15c00; }
+
+/* KPI tiles */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.kpi { background: white; border-radius: 1rem; padding: 1rem 1.25rem; box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  border-top: 4px solid var(--pv-orange); }
+.kpi-label { font-size: .85rem; color: #5b7080; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.kpi-value { font-size: 2rem; font-weight: 800; color: var(--pv-text); line-height: 1.2; }
+.kpi-value small { font-size: 1rem; font-weight: 700; color: #5b7080; }
+.kpi-small { font-size: 1.25rem; padding-top: .4rem; }
+.kpi-note { font-size: .85rem; color: #5b7080; }
+
+/* Pet cards */
+.pet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.pet-card { border-top: 6px solid var(--pv-teal); }
+.pet-stats { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin-bottom: 1rem; }
+.pet-stats dt { font-weight: 700; color: #5b7080; font-size: .9rem; }
+.pet-stats dd { margin: 0; }
+.meter { min-width: 140px; }
+.meter-track { position: relative; height: 8px; background: #e3ebf0; border-radius: 4px; overflow: visible; }
+.meter-fill { height: 100%; background: var(--pv-teal); border-radius: 4px; }
+.meter-warn { background: #d98b1f; }
+.meter-goal { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--pv-text); }
+.list-clean { list-style: none; padding: 0; margin: 0; }
+.list-clean li { padding: .5rem 0; border-bottom: 1px solid #eef2f5; }
+.list-clean li:last-child { border-bottom: none; }
+
+/* Forms */
+.form-section { border-top: 1px solid #e3ebf0; margin-top: 1.25rem; padding-top: 1rem; }
+.form-section legend { font-size: 1.05rem; font-weight: 800; color: var(--pv-teal); float: none; width: auto; margin-bottom: .5rem; }
+.kcal-chip { display: inline-block; background: #e0f5ef; color: var(--pv-teal-dark); border-radius: 999px; padding: .35rem .75rem; font-weight: 700; }
+.day-summary { align-self: start; border-left: 6px solid var(--pv-orange); }
+.vacc-option { border: 1px solid #e3ebf0; border-radius: .6rem; padding: .5rem .75rem; }
+.form-label { font-weight: 700; }
+
+/* Charts */
+.chart-wrap { position: relative; }
+.chart { width: 100%; height: auto; display: block; }
+.chart-tip { position: absolute; transform: translate(-50%, -100%); background: var(--pv-text); color: white; padding: .35rem .6rem;
+  border-radius: .4rem; font-size: .8rem; pointer-events: none; white-space: nowrap; z-index: 2; }
+.chart-tip-title { font-weight: 800; }
+.hbar-row { display: grid; grid-template-columns: 90px 1fr 32px; gap: .5rem; align-items: center; margin-bottom: .6rem; }
+.hbar-label { font-size: .9rem; }
+.hbar-track { height: 14px; background: #eef2f5; border-radius: 4px; }
+.hbar-fill { display: block; height: 100%; background: var(--pv-teal); border-radius: 4px; }
+.hbar-value { font-weight: 700; text-align: right; }
+.table-scroll { overflow-x: auto; }
+
+/* Status colors (always shown with a text label) */
+.status-scheduled { background: #dbeafe; color: #1e3a8a; }
+.status-completed { background: #d1f2e4; color: #0d5a40; }
+.status-cancelled, .status-no-show { background: #eceff1; color: #546e7a; }
+
+/* Calendar */
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-head { text-align: center; font-weight: 800; color: #5b7080; font-size: .85rem; padding: .25rem 0; }
+.cal-day { min-height: 110px; background: #f7fafc; border-radius: .5rem; padding: .3rem; display: flex; flex-direction: column; gap: 3px; }
+.cal-out { opacity: .45; }
+.cal-today { outline: 2px solid var(--pv-orange); background: white; }
+.cal-num { font-weight: 800; font-size: .85rem; }
+.cal-chip { border: none; text-align: left; font-size: .75rem; border-radius: .35rem; padding: .15rem .35rem; line-height: 1.25;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-chip:hover { filter: brightness(.95); outline: 1px solid currentColor; }
+.cal-time { font-weight: 800; }
+.cal-legend { display: flex; gap: 1rem; flex-wrap: wrap; }
+.cal-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: middle; }
+.nav-pills .nav-link { color: var(--pv-teal); font-weight: 700; }
+.nav-pills .nav-link.active { background: var(--pv-teal); }
+@media (max-width: 768px) {
+  .cal-type { display: none; }
+  .cal-day { min-height: 70px; }
+}
