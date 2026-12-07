@@ -196,7 +196,7 @@ export function LogToday() {
         </section>
 
         <aside className="pv-card day-summary">
-          <h3 className="h5">{pet ? `${pet.name} on ${date === localDate() ? 'today' : date}` : 'Summary'}</h3>
+          <h3 className="h5">{pet ? (date === localDate() ? `${pet.name} today` : `${pet.name} on ${date}`) : 'Summary'}</h3>
           <div className="kpi-value">{totalCalories} <small>kcal</small></div>
           {goal && (
             <>
