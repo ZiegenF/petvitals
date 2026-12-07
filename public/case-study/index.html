@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetVitals: Connecting Home Pet-Health Logs to the Vet Clinic | Ziegen Farley</title>
+<meta name="description" content="Case study: designing a PostgreSQL database and web app that shares pet owners' daily health logs with their veterinary clinic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#13897a;--teal-dark:#0d6659;--mint:#3cc08a;--sky:#e4f2fb;--ink:#1f3b4d;--mute:#5b7080;--rule:#d7e3ea;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--teal-dark);font-weight:700}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);color:#fff;padding:64px 0 56px}
+.hero .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800;opacity:.85}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.12;margin:.3em 0 .35em;font-weight:800}
+.hero p.lede{font-size:1.2rem;max-width:720px;margin:0 0 1.4em;opacity:.95}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.fact{background:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.cta{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:.7em 1.3em;border-radius:999px;margin:18px 10px 0 0}
+.cta.secondary{background:transparent;border:2px solid rgba(255,255,255,.7)}
+nav.toc{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--rule);z-index:5}
+nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:.92rem;white-space:nowrap}
+nav.toc a{text-decoration:none;color:var(--mute)}
+nav.toc a:hover{color:var(--teal)}
+section{padding:56px 0 8px}
+h2{font-size:1.9rem;font-weight:800;color:var(--teal-dark);margin:0 0 .4em}
+h3{font-size:1.25rem;font-weight:800;margin:1.6em 0 .4em}
+.num{color:var(--mint);font-weight:800;margin-right:.35em}
+figure{margin:26px 0;background:var(--sky);border-radius:16px;padding:14px}
+figure img{border-radius:10px;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:.9rem;color:var(--mute);padding:10px 4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:#fff}
+.card h4{margin:0 0 .3em;font-size:1.05rem}
+.pain{border-left:5px solid #d98b1f}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:14px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--teal);color:#fff;font-weight:700}
+tr:nth-child(even) td{background:#f5fafc}
+code{background:#eef4f7;padding:.1em .35em;border-radius:5px;font-size:.9em}
+.callout{background:#e9f8f1;border-left:5px solid var(--mint);padding:14px 18px;border-radius:10px;margin:18px 0}
+.big{font-size:2.2rem;font-weight:800;color:var(--teal-dark);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.stat{background:var(--sky);border-radius:14px;padding:16px}
+.stat small{color:var(--mute);display:block}
+footer{margin-top:60px;padding:36px 0;background:var(--teal-dark);color:#d9f3ea;font-size:.92rem}
+footer a{color:#fff}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Case study · Database design · Full-stack app</div>
+    <h1>PetVitals: connecting a pet's daily health logs to its vet</h1>
+    <p class="lede">I designed a PostgreSQL database and a web app where pet owners log weight, meals and activity
+      at home and their veterinary clinic sees the same record, along with visits, vaccines and prescriptions.
+      Each user sees only the data they are allowed to see.</p>
+    <div class="facts">
+      <div class="fact"><b>My role</b>Solo designer and developer: domain analysis, UML, database, app, analysis</div>
+      <div class="fact"><b>Tools</b>PostgreSQL · Supabase (Auth, row-level security, API) · React + Vite · Claude Code · Google Colab (pandas, statsmodels)</div>
+      <div class="fact"><b>Scope</b>15 tables · 4 reporting views · 2 user types · ~2,600 sample rows</div>
+      <div class="fact"><b>Timeline</b>Fall 2026, IS 302 final project, built on my PetVitals app from CS 260</div>
+    </div>
+    <a class="cta" href="https://ziegenf.github.io/petvitals/">Open the live app →</a>
+    <a class="cta secondary" href="https://github.com/ZiegenF/petvitals">Code &amp; SQL on GitHub</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#problem">The problem</a><a href="#design">Analysis &amp; design</a><a href="#solution">The solution</a>
+    <a href="#insights">Insights</a><a href="#reflection">Reflection</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================================================================== -->
+<section id="problem">
+  <h2><span class="num">01</span>The problem</h2>
+  <p>
+    I first built PetVitals as a fitness tracker for pets: an owner logs their dog's weight and meals and
+    watches the trend. While building it I kept running into the same gap. The owner knows what the dog ate
+    every day this month, and the vet knows what the dog weighed at last year's checkup. <strong>Neither of
+    them sees the whole picture.</strong>
+  </p>
+  <p>
+    Weight problems in pets build up slowly. A dog eating 20% more than it needs gains only a few ounces a
+    week, too little to notice at home and far too gradual for a once-a-year visit to catch early. By the
+    time the vet says "he's put on eight pounds," the habit is months old.
+  </p>
+
+  <h3>Who uses it</h3>
+  <div class="grid2">
+    <div class="card"><h4>🏠 Pet owners</h4>
+      Log weight, meals and activity daily or a few times a week. They want to know: <em>Is my pet on track?
+      When is the next shot due? What did the vet prescribe?</em></div>
+    <div class="card"><h4>🩺 Veterinarians and clinic staff</h4>
+      Run the appointment schedule and record exams, vaccines and prescriptions. They want to know: <em>Who
+      is coming in, who is overdue for vaccines, and which patients are gaining weight?</em></div>
+  </div>
+
+  <h3>Pain points in the current process</h3>
+  <div class="grid2">
+    <div class="card pain"><h4>Home data never reaches the vet</h4>Owners' notes live in phone apps or on paper. At the visit the vet relies on memory: "about two cups a day, I think."</div>
+    <div class="card pain"><h4>Vaccine due dates get missed</h4>Each vaccine has its own booster interval (12 or 36 months), so owners lose track and clinics phone people one at a time.</div>
+    <div class="card pain"><h4>Calorie goals are guesswork</h4>Food bags list cups per day by weight range. Owners rarely know their pet's actual calorie goal or how their food compares to it.</div>
+    <div class="card pain"><h4>Pets see more than one clinic</h4>A regular vet, an exotic-animal specialist and an emergency hospital each keep a separate partial record.</div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section id="design">
+  <h2><span class="num">02</span>Analysis and design</h2>
+
+  <h3>Domain description</h3>
+  <p>
+    PetVitals tracks the health of companion animals for two groups of users: <strong>owners</strong>, who
+    care for pets day to day, and <strong>veterinary clinics</strong>, whose veterinarians examine and treat
+    them. An owner can have several pets. Each pet is one <strong>breed</strong> of one
+    <strong>species</strong>, and the breed supplies a healthy weight range. The vet sets each pet's target
+    weight, daily calorie goal and daily activity goal.
+  </p>
+  <p>
+    At home, the owner records <strong>vital logs</strong> (at most one per day: weight, activity minutes,
+    energy level and notes) and <strong>feedings</strong> (each meal: which <strong>food</strong> and how
+    many cups). Calories are derived from the food's kcal per cup, so owners never have to look them up.
+  </p>
+  <p>
+    A pet can be a patient of several <strong>clinics</strong>. That registration has its own data (when it
+    started, whether it is active, and whether the owner lets that clinic see the home logs), so it is
+    modeled as an association class, <strong>ClinicPatient</strong>. Each clinic employs
+    <strong>veterinarians</strong>. A <strong>visit</strong> is one appointment between a pet and a vet. It
+    starts as <em>Scheduled</em> and ends as <em>Completed</em>, <em>Cancelled</em> or a <em>No-show</em>.
+    Completed visits record weight, temperature, diagnosis and cost. During a visit the vet may give
+    <strong>vaccinations</strong>, each with a lot number and a next-due date taken from the
+    <strong>vaccine's</strong> booster interval, and write <strong>prescriptions</strong> for
+    <strong>medications</strong> (another association class: dose, frequency, dates and refills).
+  </p>
+
+  <figure>
+    <a href="domain-class-diagram.png"><img src="domain-class-diagram.png" alt="UML domain class diagram with 15 classes: Species, Breed, Owner, VitalLog, Food, Feeding, Pet, Clinic, ClinicPatient, Vaccine, Vaccination, Visit, Veterinarian, Medication and Prescription"></a>
+    <figcaption><strong>Domain Class Diagram.</strong> 15 classes, including 2 association classes (yellow).
+      The layout places Pet at the center so that no association lines cross. Click to enlarge.</figcaption>
+  </figure>
+
+  <h3>Key design decisions</h3>
+  <table>
+    <tr><th style="width:30%">Decision</th><th>Why</th></tr>
+    <tr><td><strong>ClinicPatient as an association class</strong>, not a single "vet" field on Pet</td>
+      <td>Real pets have a regular vet, a specialist and an emergency hospital. The <code>sharesHomeLogs</code>
+        flag lives on the relationship, because an owner may share daily logs with one clinic but not another.</td></tr>
+    <tr><td><strong>Vaccination is a class, not an association class</strong> between Pet and Vaccine</td>
+      <td>A pet gets the same vaccine again and again (boosters). An association class allows only one link per
+        pair, so each dose needs to be its own object. It links to Visit with 0..1, because some doses were given
+        before the pet joined PetVitals.</td></tr>
+    <tr><td><strong>Prescription as an association class</strong> between Visit and Medication</td>
+      <td>A medication is prescribed at most once per visit, and dose, frequency and refills describe that pairing.</td></tr>
+    <tr><td><strong>Calories are derived</strong>, not stored</td>
+      <td>Storing cups and the food's kcal per cup keeps one source of truth. If a food's calorie count is corrected, every past meal updates.</td></tr>
+    <tr><td><strong>Goals live on Pet, ranges on Breed</strong></td>
+      <td>A breed's range (Labradors: 55–80 lbs) is reference data. The target for <em>this</em> dog is a clinical decision, so the vet can edit it.</td></tr>
+    <tr><td><strong>Logins kept separate from domain tables</strong></td>
+      <td>Supabase Auth holds credentials, and a separate <code>petvitals_auth</code> schema maps each login to a user type. Owner and Veterinarian stay plain domain classes with no passwords in them.</td></tr>
+  </table>
+
+  <h3>What is out of scope, and why</h3>
+  <ul>
+    <li><strong>Billing, payments and insurance claims.</strong> Visits record a cost so clinics can see revenue trends, but invoices, payments and pet insurance are a separate accounting domain with its own rules and regulations.</li>
+    <li><strong>Clinic inventory and pharmacy stock.</strong> PetVitals records <em>that</em> a vaccine or drug was given, not the clinic's stock levels, ordering or controlled-substance logs.</li>
+    <li><strong>Lab results, imaging and full medical charting (SOAP notes).</strong> A completed visit stores one diagnosis line. Full charting belongs to the practice-management systems clinics already use, and PetVitals is meant to sit beside them, not replace them.</li>
+    <li><strong>Online booking and staff scheduling.</strong> Vets book visits for patients. Owner self-booking, vet shift rosters and exam-room assignment are left out.</li>
+    <li><strong>Grooming, boarding and pet-sitters.</strong> Other caregivers would be a natural next user type, but they would add permissions without changing the core health model.</li>
+    <li><strong>Farm animals and herds.</strong> Livestock are tracked by herd and production, a different domain from companion animals.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section id="solution">
+  <h2><span class="num">03</span>The solution</h2>
+
+  <h3>The database</h3>
+  <p>
+    The diagram becomes 15 PostgreSQL tables in a new <code>petvitals</code> schema on Supabase. One build
+    script creates the tables, constraints, indexes, views, security policies and sample data, and it can
+    be run again and again: it drops and rebuilds the schema inside a single transaction.
+  </p>
+  <div class="stats">
+    <div class="stat"><div class="big">15</div><small>tables, each with 10+ rows</small></div>
+    <div class="stat"><div class="big">4</div><small>reporting views</small></div>
+    <div class="stat"><div class="big">16</div><small>indexes on filter and join columns</small></div>
+    <div class="stat"><div class="big">25+</div><small>row-level security policies</small></div>
+  </div>
+  <table>
+    <tr><th>Area</th><th>Tables</th><th>Notable rules</th></tr>
+    <tr><td>Reference</td><td>species, breed, food, vaccine, medication</td><td>breed min ≤ max weight; vaccine booster interval 1–60 months</td></tr>
+    <tr><td>People &amp; places</td><td>owner, clinic, veterinarian</td><td>unique email and license number</td></tr>
+    <tr><td>Pet &amp; home logs</td><td>pet, vital_log, feeding</td><td>one vital log per pet per day; energy 1–5; no future-dated logs</td></tr>
+    <tr><td>Clinical</td><td>clinic_patient, visit, vaccination, prescription</td><td>only completed visits can have a diagnosis or cost; next due date must come after the date given</td></tr>
+  </table>
+  <p><strong>The main report, <code>pet_health_summary</code>,</strong> joins eight tables into one row per pet:
+    latest weight vs. target, weight status, 7-day average calories and activity vs. goal, next vaccine due,
+    number of overdue vaccines, last visit, next appointment and lifetime vet cost. Three more views power the
+    calendar (<code>visit_schedule</code>), the vaccine reminders (<code>vaccination_status</code>) and the
+    analysis (<code>daily_intake</code>).</p>
+  <div class="callout"><strong>Security is enforced in the database, not just hidden in the UI.</strong>
+    Every table has row-level security. An owner's queries return only their own pets. A vet's queries return
+    only pets registered at their clinic, and the daily logs only if the owner chose to share them. The app
+    uses the same views, so a vet calling the API directly still cannot see another clinic's patients.</div>
+
+  <h3>The application</h3>
+  <p>The app is my original PetVitals React front end, rebuilt on Supabase. It reads and writes the same
+    database, and the navigation changes with the type of user who signs in.</p>
+
+  <table>
+    <tr><th>Screen</th><th>Who</th><th>What it's for</th></tr>
+    <tr><td>My Pets (dashboard)</td><td>Owner</td><td>A card per pet: weight vs. target, calories today, activity vs. goal, vaccines and appointments needing attention</td></tr>
+    <tr><td>Log Today (form)</td><td>Owner</td><td>The most common task: weight, activity, energy and meals, with live calorie math against the goal</td></tr>
+    <tr><td>Health record</td><td>Both</td><td>Six-week weight and calorie charts, plus visits, vaccinations and prescriptions</td></tr>
+    <tr><td>Clinic dashboard</td><td>Vet</td><td>Active patients, the week's appointments, 30-day visits and revenue, overdue vaccines, overweight patients</td></tr>
+    <tr><td>Schedule (calendar)</td><td>Vet</td><td>Month calendar of appointments by status, filterable by vet. Click to open or complete a visit.</td></tr>
+    <tr><td>Patients</td><td>Vet</td><td>Patients grouped by species, with search and flags for weight and overdue vaccines</td></tr>
+    <tr><td>Record visit (form)</td><td>Vet</td><td>Book or complete a visit: exam, vaccines given (next-due dates filled in automatically) and prescriptions</td></tr>
+  </table>
+
+  <figure><img src="img/owner-dashboard.png" alt="Owner dashboard with a card for each pet">
+    <figcaption><strong>Owner dashboard.</strong> Jordan sees three pets. Biscuit the Labrador is flagged
+      as overweight, and his calorie meter shows he is already over today's goal.</figcaption></figure>
+  <figure><img src="img/log-today.png" alt="Log Today form">
+    <figcaption><strong>Log Today form.</strong> Meals are entered in cups. The app looks up the food's calories
+      and shows the running total against the vet's goal before saving. It writes to <code>vital_log</code> (an upsert, one per day) and <code>feeding</code>.</figcaption></figure>
+  <figure><img src="img/pet-detail.png" alt="Pet health record with weight and calorie charts">
+    <figcaption><strong>Health record.</strong> The weight trend against target, daily calories against goal, and
+      the visit history. Owners and vets look at the same page.</figcaption></figure>
+  <figure><img src="img/clinic-dashboard.png" alt="Clinic dashboard for veterinarians">
+    <figcaption><strong>Clinic dashboard.</strong> What a vet checks at the start of the day: what's booked,
+      revenue by month, visit mix, overdue vaccines and patients above target weight.</figcaption></figure>
+  <figure><img src="img/schedule.png" alt="Month calendar of appointments">
+    <figcaption><strong>Schedule.</strong> The clinic's most-used view: a month calendar color-coded by
+      status (always with a text label), filterable by veterinarian.</figcaption></figure>
+  <figure><img src="img/visit-form.png" alt="Record visit form">
+    <figcaption><strong>Record a visit.</strong> One form books, completes or edits a visit, and saves vaccines
+      and prescriptions with it. It checks the input first, for example that a completed visit can't be in the future
+      and needs a diagnosis and cost.</figcaption></figure>
+</section>
+
+<!-- ================================================================== -->
+<section id="insights">
+  <h2><span class="num">04</span>Insights</h2>
+  <p>
+    I connected a Google Colab notebook to the database with a read-only login and asked: <strong>when a pet
+    eats more than its calorie goal or exercises less, how much does its weight change?</strong> SQL rolled the
+    daily logs up to one row per pet per week (108 pet-weeks of dogs and cats), and I fit a linear regression.
+  </p>
+  <figure><img src="img/insight-chart.png" alt="Scatter plots: weekly calorie surplus vs. weekly weight change, and activity vs. weight change">
+    <figcaption>Each dot is one pet-week. Left: weeks spent eating over goal were weeks of weight gain. Right: activity
+      has a weaker effect on its own.</figcaption></figure>
+  <ul>
+    <li><strong>Calories drive weight.</strong> Each extra 10% of calories over goal adds about <strong>0.4% of
+      body weight per week</strong> (p&nbsp;&lt;&nbsp;0.001). For an 80&nbsp;lb Labrador eating 20% over goal,
+      that's about 2½ extra pounds a month.</li>
+    <li><strong>Exercise helps, but it can't make up for overfeeding.</strong> With calories held constant, 10 more minutes of activity
+      a day takes off about 0.08% of body weight per week.</li>
+    <li><strong>The model explains about half of the week-to-week variation</strong> (R²&nbsp;≈&nbsp;0.5). The rest
+      is scale noise, missed days and things the app doesn't track.</li>
+  </ul>
+  <div class="callout"><strong>What this means for the product:</strong> flag a pet when its 7-day calorie
+    average runs more than ~10% over goal. That warning comes about a week before the gain shows up on a
+    home scale. <em>(The demo uses made-up sample data, so the next step is to validate this on real logs.)</em></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="reflection">
+  <h2><span class="num">05</span>Reflection</h2>
+  <h3>What I learned</h3>
+  <ul>
+    <li><strong>Modeling decides what the app can do.</strong> Making the pet–clinic link an association class
+      with a sharing flag was a small change in the diagram. It turned into the whole privacy model of the app.</li>
+    <li><strong>Put security in the database.</strong> Row-level security made "owners see only their
+      pets" true for every query, not just for the screens I remembered to filter.</li>
+    <li><strong>Grain comes before statistics.</strong> The raw tables are per meal and per day. Choosing
+      one row per pet-week was what made the regression meaningful.</li>
+  </ul>
+  <h3>What was hard</h3>
+  <ul>
+    <li>Getting <strong>row-level security</strong> right without policies that check each other in an infinite loop. I solved
+      it with small security-definer helper functions (<code>can_see_pet</code>, <code>my_clinic_id</code>).</li>
+    <li>Keeping a <strong>rebuild-anytime script</strong> working when the logins live in a schema it doesn't
+      drop. The script rebuilds domain data but keeps the separate login-to-user-type table.</li>
+    <li>Moving my CS 260 app from MongoDB documents to a relational schema meant rethinking "one log entry with a
+      weight and a meal" as two tables with different grains.</li>
+    <li>Sample data that changes over time: I wrote all dates relative to <code>CURRENT_DATE</code> so the
+      calendar and "overdue" flags always look current.</li>
+  </ul>
+  <h3>What's next</h3>
+  <ul>
+    <li>Build the calorie-surplus early warning from the analysis into the owner dashboard.</li>
+    <li>Owner sign-up and self-service clinic sharing with an approval step on the clinic's side.</li>
+    <li>Reminder emails for vaccines coming due, and a third user type for pet-sitters with temporary access.</li>
+    <li>Over the next five years: connected smart scales and feeders could log automatically, and clinic
+      groups could compare outcomes across locations.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Ziegen Farley</strong> · <a href="https://github.com/ZiegenF">GitHub</a> ·
+      <a href="https://ziegenf.github.io/petvitals/">Live app</a></p>
+    <p>All people, pets, clinics and records shown are made-up sample data. Built for IS 302 (Fall 2026).</p>
+  </div>
+</footer>
+</body>
+</html>
