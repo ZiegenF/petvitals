@@ -194,7 +194,7 @@ pets = [
 
 # Clinic registrations: pet # -> list of (clinic, days registered ago, shares home logs)
 registrations = {
-    1: [(1, 400, True), (8, 200, True)], 2: [(1, 400, True)], 3: [(1, 380, True), (8, 300, False)],
+    1: [(1, 400, True), (6, 200, True)], 2: [(1, 400, True)], 3: [(1, 380, True), (8, 300, False)],
     4: [(2, 360, True)], 5: [(2, 360, True), (1, 90, True)], 6: [(1, 350, True)],
     7: [(3, 290, True)], 8: [(8, 280, True)], 9: [(4, 280, True), (6, 40, True)],
     10: [(4, 270, False)], 11: [(5, 250, True), (1, 30, True)], 12: [(8, 240, True)],
@@ -266,6 +266,8 @@ for pid, (own, name, breed, sex, age, fixed, w0, chip, intake, activity) in enum
                     note = random.choice(["Ate slowly", "Extra long walk", "Seemed tired", "Played fetch",
                                           "Vomited once after breakfast", "Very playful today"])
                 vital_rows.append((pid, d(off), logged, act, energy, note))
+        # Today's breakfast is already in (no random draws, so the history above is unchanged)
+        feeding_rows.append((pid, food_id, d(0), "Breakfast", round(max(cups_each, 0.1), 2)))
     else:
         w = w0
         for off in range(-DAYS, 0, 7):
@@ -296,7 +298,7 @@ COST = {"Wellness": (65, 95), "Sick": (95, 185), "Follow-up": (45, 70), "Dental"
 times = ["08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00"]
 
 
-def add_visit(pid, clinic, off, vtype, reason, diagnosis=None, status=None, vet=None):
+def add_visit(pid, clinic, off, vtype, reason, diagnosis=None, status=None, vet=None, time=None):
     vet = vet or random.choice(CLINIC_VETS[clinic])
     status = status or ("Completed" if off < 0 else "Scheduled")
     done = status == "Completed"
@@ -304,7 +306,7 @@ def add_visit(pid, clinic, off, vtype, reason, diagnosis=None, status=None, vet=
     w = weight_on(pid, off) if done else None
     temp = round(random.uniform(100.5, 102.5), 1) if done and pet_info[pid]["sp"] in ("Dog", "Cat") else None
     cost = round(random.uniform(lo, hi), 2) if done else None
-    visit_rows.append((pid, vet, ts(off, random.choice(times)), vtype, reason, status, w, temp,
+    visit_rows.append((pid, vet, ts(off, time or random.choice(times)), vtype, reason, status, w, temp,
                        diagnosis if done else None, cost))
     return len(visit_rows)
 
@@ -369,6 +371,31 @@ for pid, vtype, reason, dx, rxs in problems:
     for med, dose, freq, days, refills in rxs:
         rx_rows.append((vid, med, dose, freq, d(off), d(off + days), refills,
                         "Give with food" if medications[med - 1][1].startswith("NSAID") else None))
+
+# A busier recent history for the demo clinic (Bluebell, clinic 1)
+recent = [
+    (2, -1, "Follow-up", "Recheck appetite", "Eating normally again", []),
+    (6, -3, "Sick", "Coughing after daycare", "Mild kennel cough", [(3, "500 mg", "Twice daily", 10, 0)]),
+    (18, -5, "Sick", "Drinking more water", "Early kidney changes, recheck in 3 months", []),
+    (23, -8, "Wellness", "New-patient senior exam", "Overweight, early arthritis", [(1, "75 mg", "Twice daily", 14, 1)]),
+    (2, -15, "Sick", "Vomiting hairballs", "Hairballs, diet change advised", []),
+    (15, -21, "Follow-up", "Weight check", "Lost 0.5 lb, continue plan", []),
+    (11, -24, "Follow-up", "Back recheck", "Improving, start short walks", []),
+    (5, -33, "Follow-up", "Thyroid recheck", "Stable on current dose", []),
+    (6, -40, "Dental", "Dental cleaning", "Mild tartar, no extractions", []),
+    (1, -55, "Wellness", "Weight consult", "Overweight, calorie goal set at 1,460 kcal", []),
+    (3, -62, "Sick", "Soft stool", "Diet change, more hay", []),
+    (18, -70, "Wellness", "Annual exam", "Healthy", []),
+    (23, -90, "Sick", "Head shaking", "Otitis externa", [(8, "1 mL", "Once daily", 7, 0)]),
+    (15, -100, "Sick", "Itchy skin", "Allergic dermatitis", [(2, "5.4 mg", "Twice daily", 14, 1)]),
+]
+for pid, off, vtype, reason, dx, rxs in recent:
+    vid = add_visit(pid, 1, off, vtype, reason, dx, vet=random.choice([1, 1, 2, 3]))
+    for med, dose, freq, days, refills in rxs:
+        rx_rows.append((vid, med, dose, freq, d(off), d(off + days), refills,
+                        "Give with food" if medications[med - 1][1].startswith("NSAID") else None))
+add_visit(11, 1, 0, "Follow-up", "Post-op mobility check", "Walking well, cleared for normal activity", status="Completed", vet=1, time="08:30")
+add_visit(5, 1, 0, "Sick", "Not eating breakfast", status="Scheduled", vet=1, time="15:30")
 
 # Cancelled visit and upcoming scheduled visits (calendar)
 add_visit(10, 4, -20, "Wellness", "Annual exam", status="Cancelled")
@@ -636,12 +663,12 @@ WITH latest_weight AS (
 cal7 AS (
   SELECT f.pet_id, round(sum(f.cups * fd.kcal_per_cup) / 7.0) AS avg_daily_calories_7d
   FROM feeding f JOIN food fd ON fd.food_id = f.food_id
-  WHERE f.fed_on > CURRENT_DATE - 7
+  WHERE f.fed_on >= CURRENT_DATE - 7 AND f.fed_on < CURRENT_DATE   -- last 7 full days
   GROUP BY f.pet_id
 ),
 act7 AS (
   SELECT pet_id, round(avg(activity_minutes)) AS avg_activity_min_7d
-  FROM vital_log WHERE log_date > CURRENT_DATE - 7
+  FROM vital_log WHERE log_date >= CURRENT_DATE - 7 AND log_date < CURRENT_DATE
   GROUP BY pet_id
 ),
 vacc AS (
